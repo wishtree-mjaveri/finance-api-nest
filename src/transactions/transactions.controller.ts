@@ -6,9 +6,11 @@ import {
   Param,
   Post,
   Put,
+  UseGuards,
 } from '@nestjs/common';
 import { TransactionsService } from './transactions.service';
-
+import { JwtAuthGuard } from 'src/auth/jwt.guard/jwt.guard';
+@UseGuards(JwtAuthGuard)
 @Controller('transactions')
 export class TransactionsController {
   constructor(private readonly TransactionService: TransactionsService) {}
